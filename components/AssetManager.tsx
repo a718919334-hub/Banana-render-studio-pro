@@ -1,12 +1,10 @@
-import React, { useState, Suspense, useMemo, useRef, useEffect } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { Stage, OrbitControls, useGLTF } from '@react-three/drei';
+import React, { useState, useRef } from 'react';
 import { useAppStore } from '../store/useAppStore';
 import { AssetStatus } from '../types';
-import { testApiConnection, uploadImageToTripo, createImageTo3DTask, pollTripoTask, downloadTripoModel, getProxyUrl, createTextTo3DTask } from '../services/tripoService';
+import { testApiConnection, uploadImageToTripo, createImageTo3DTask, pollTripoTask, downloadTripoModel, createTextTo3DTask } from '../services/tripoService';
 import { optimizePromptFor3D } from '../services/geminiService';
 import { v4 as uuidv4 } from 'uuid';
-import { Loader2, Image as ImageIcon, Box, MoreVertical, Upload, RefreshCw, Check, AlertCircle, FileBox, Sparkles, Mic, MicOff, Send, Plus } from 'lucide-react';
+import { Loader2, Box, MoreVertical, Upload, Check, AlertCircle, FileBox, Sparkles, Mic, MicOff, Send } from 'lucide-react';
 import { GoogleGenAI, LiveServerMessage, Modality } from "@google/genai";
 
 // --- Audio Helpers for Live API ---
@@ -31,23 +29,10 @@ function createBlob(data: Float32Array): any {
   };
 }
 
-function AssetPreview3D({ url }: { url: string }) {
-    const processedUrl = useMemo(() => {
-        if (!url) return "";
-        if (url.startsWith('blob:') || url.startsWith('data:')) return url;
-        if (url.includes('/proxy?url=')) return url;
-        return getProxyUrl(url);
-    }, [url]);
-
-    const { scene } = useGLTF(processedUrl || "", true);
-    return <primitive object={scene} />;
-}
-
 export default function AssetManager() {
   const { assets, addModelToScene, addAsset, updateAsset, removeAsset, addNotification } = useAppStore();
   const [apiStatus, setApiStatus] = useState<'idle' | 'checking' | 'ok' | 'error'>('idle');
-  const [hoveredAsset, setHoveredAsset] = useState<{ id: string, url: string, name: string, top: number } | null>(null);
-
+  
   // --- GENERATION STATE ---
   const [prompt, setPrompt] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
@@ -464,18 +449,6 @@ export default function AssetManager() {
                                 e.dataTransfer.setData('application/json', JSON.stringify({ url: item.modelUrl, name: item.originalName }));
                             }
                         }}
-                        onMouseEnter={(e) => {
-                            if (canAdd && item.modelUrl) {
-                                const rect = e.currentTarget.getBoundingClientRect();
-                                setHoveredAsset({ 
-                                    id: item.id, 
-                                    url: item.modelUrl, 
-                                    name: item.originalName, 
-                                    top: rect.top 
-                                });
-                            }
-                        }}
-                        onMouseLeave={() => setHoveredAsset(null)}
                     >
                         {/* Icon + Name */}
                         <div className="flex-1 flex items-center gap-3 min-w-0">
@@ -522,30 +495,6 @@ export default function AssetManager() {
             })}
         </div>
       </div>
-
-       {/* Hover Preview */}
-       {hoveredAsset && (
-          <div 
-             className="fixed z-[100] w-56 h-56 bg-[#2d2e31] rounded-lg shadow-2xl border border-google-border flex flex-col overflow-hidden pointer-events-none"
-             style={{ 
-                 left: '300px', 
-                 top: Math.min(window.innerHeight - 250, Math.max(60, hoveredAsset.top))
-             }}
-          >
-             <div className="px-3 py-2 border-b border-google-border bg-[#35363a] text-xs font-bold text-google-text truncate">
-                {hoveredAsset.name}
-             </div>
-             <div className="flex-1 bg-gradient-to-b from-[#202124] to-[#000]">
-                <Canvas shadows camera={{ fov: 50 }}>
-                   <Suspense fallback={null}>
-                      <Stage intensity={0.5} environment="city" adjustCamera={1.2}>
-                         <AssetPreview3D url={hoveredAsset.url} />
-                      </Stage>
-                   </Suspense>
-                </Canvas>
-             </div>
-          </div>
-      )}
     </div>
   );
 }
