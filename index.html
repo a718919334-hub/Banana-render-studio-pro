@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Google Cloud 3D Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Roboto', 'sans-serif'],
+            },
+            colors: {
+              google: {
+                blue: '#8ab4f8',
+                blueHover: '#aecbfa',
+                bg: '#202124',
+                surface: '#292a2d',
+                surfaceHighlight: '#35363a',
+                border: '#3c4043',
+                text: '#e8eaed',
+                textSec: '#9aa0a6',
+                icon: '#c5c7c5'
+              }
+            },
+            transitionTimingFunction: {
+              'standard': 'cubic-bezier(0.4, 0.0, 0.2, 1)',
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.2s cubic-bezier(0.4, 0.0, 0.2, 1) forwards',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body, html, #root {
+        height: 100%;
+        margin: 0;
+        background-color: #202124; /* Google Dark Background */
+        color: #e8eaed;
+        font-family: 'Roboto', sans-serif;
+      }
+      
+      /* Material Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #5f6368;
+        border-radius: 4px;
+        border: 2px solid #202124;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #9aa0a6;
+      }
+
+      /* Material Icons Helper */
+      .material-icons {
+        font-family: 'Material Icons';
+        font-weight: normal;
+        font-style: normal;
+        font-size: 24px;  /* Preferred icon size */
+        display: inline-block;
+        line-height: 1;
+        text-transform: none;
+        letter-spacing: normal;
+        word-wrap: normal;
+        white-space: nowrap;
+        direction: ltr;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        -moz-osx-font-smoothing: grayscale;
+        font-feature-settings: 'liga';
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "path": "https://esm.sh/path@^0.12.7",
+    "zustand": "https://esm.sh/zustand@^5.0.10",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "three": "https://esm.sh/three@^0.182.0",
+    "three/examples/": "https://esm.sh/three@^0.182.0/examples/",
+    "@react-three/fiber": "https://esm.sh/@react-three/fiber@^9.5.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "@react-three/drei": "https://esm.sh/@react-three/drei@^10.7.7",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "uuid": "https://esm.sh/uuid@^13.0.0",
+    "three/": "https://esm.sh/three@^0.182.0/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
